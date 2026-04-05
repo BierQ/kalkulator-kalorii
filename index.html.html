@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator </title>
+    <style>
+        body {
+            color: #c73bb5;
+            font-family: Arial;
+            max-width: 400px;
+            margin: 40px auto;
+        }
+        input, select, button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+        }
+        #wynik {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    
+<h2>Kalkulator </h2>
+
+<label>Płeć:</label>
+<select id="plec">
+    <option value="mezczyzna">Mężczyzna</option>
+    <option value="kobieta">Kobieta</option>
+</select>
+
+<label>Wiek:</label>
+<input type="number" id="wiek" placeholder="lata">
+
+<label>Waga (kg):</label>
+<input type="number" id="waga" placeholder="kg">
+
+<label>Wzrost (cm):</label>
+<input type="number" id="wzrost" placeholder="cm">
+
+<label>Aktywność fizyczna:</label>
+<select id="aktywnosc">
+    <option value="1.2">Brak aktywności</option>
+    <option value="1.375">Lekka (1-3 dni/tydz.)</option>
+    <option value="1.55">Średnia (3-5 dni/tydz.)</option>
+    <option value="1.725">Duża (6-7 dni/tydz.)</option>
+    <option value="1.9">Bardzo duża</option>
+</select>
+
+<button onclick="obliczBMR()">Oblicz </button>
+
+<div id="wynik"></div>
+
+<script>
+function obliczBMR() {
+    let plec = document.getElementById("plec").value;
+    let wiek = parseFloat(document.getElementById("wiek").value);
+    let waga = parseFloat(document.getElementById("waga").value);
+    let wzrost = parseFloat(document.getElementById("wzrost").value);
+    let aktywnosc = parseFloat(document.getElementById("aktywnosc").value);
+
+    if (!wiek || !waga || !wzrost) {
+        document.getElementById("wynik").innerText = "Uzupełnij wszystkie dane!";
+        return;
+    }
+
+    let bmr;
+
+    // Wzór Mifflin-St Jeor
+    if (plec === "mezczyzna") {
+        bmr = 10 * waga + 6.25 * wzrost - 5 * wiek + 5;
+    } else {
+        bmr = 10 * waga + 6.25 * wzrost - 5 * wiek - 161;
+    }
+
+    let tdee = bmr * aktywnosc;
+
+    document.getElementById("wynik").innerHTML = 
+        "BMR: " + Math.round(bmr) + " kcal<br>" +
+        "Dzienne zapotrzebowanie: " + Math.round(tdee) + " kcal";
+}
+</script>
+
+</body>
+</html>
